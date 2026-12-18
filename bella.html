@@ -159,7 +159,7 @@ footer .xma{color:var(--gold);font-size:18px}
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
-  <div class="morewrap" id="moreWrap" style="display:none"><button class="more" id="more" type="button">Show more photos</button></div>
+  <div id="moreWrap" style="height:1px"></div>
   <p class="note">More photos and videos will be added here as we find them.</p>
 </section>
 </main>
@@ -206,13 +206,16 @@ function renderGallery(){
     });
     shown = end;
     if(shown >= PHOTOS.length){ moreWrap.style.display = 'none'; }
-    else {
-      moreWrap.style.display = '';
-      moreBtn.textContent = 'Show ' + Math.min(BATCH, PHOTOS.length - shown) + ' more (' + (PHOTOS.length - shown) + ' left)';
-    }
   }
-  moreBtn.addEventListener('click', addBatch);
+  function maybeLoad(){
+    if(shown >= PHOTOS.length) return;
+    var r = moreWrap.getBoundingClientRect();
+    if(r.top < window.innerHeight + 1200){ addBatch(); requestAnimationFrame(maybeLoad); }
+  }
+  window.addEventListener('scroll', maybeLoad, {passive:true});
+  window.addEventListener('resize', maybeLoad);
   addBatch();
+  maybeLoad();
 
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
       lbCount = document.getElementById('lbCount'), lbCap = document.getElementById('lbCap'), cur = 0;
