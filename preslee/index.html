@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preslee — Wieduwilt kids</title>
+<meta name="description" content="A Christmas gift: photos of Preslee growing up.">
+<meta property="og:title" content="Preslee — Wieduwilt kids">
+<meta property="og:description" content="A Christmas gift: photos of Preslee growing up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photos/000.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12241c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ================= THEME: CHRISTMAS 2026 (edit these vars to restyle in later years) ================= */
+:root{
+  --bg:#12241c;
+  --bg-2:#0c1a14;
+  --ink:#f2ecdc;
+  --ink-soft:#c8bfa4;
+  --gold:#e8c25a;
+  --gold-2:#f6e2a8;
+  --red:#c0392b;
+  --red-2:#e05545;
+  --pine:#1d3a2c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1d3a2c 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  color:var(--ink);
+  font-family:'Nunito Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2}
+/* header */
+header{
+  text-align:center;
+  padding:clamp(40px,7vw,86px) 20px clamp(18px,3vw,34px);
+}
+.bulbs{font-size:clamp(16px,3vw,24px);letter-spacing:.55em;color:var(--gold);margin-bottom:12px}
+.kicker{
+  font-family:'Great Vibes',cursive;
+  color:var(--gold-2);
+  font-size:clamp(26px,4.5vw,44px);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:700;
+  font-size:clamp(36px,7.5vw,78px);
+  line-height:1.03;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+}
+h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.sub{
+  margin:14px auto 0;
+  max-width:600px;
+  color:var(--ink-soft);
+  font-size:clamp(15px,2vw,18px);
+}
+/* nav */
+nav.tabs{
+  display:flex;justify-content:center;gap:10px;
+  padding:18px 16px 6px;flex-wrap:wrap;
+}
+nav.tabs a{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(15px,2vw,18px);
+  color:var(--ink-soft);
+  text-decoration:none;
+  border:1px solid rgba(232,194,90,.28);
+  border-radius:999px;
+  padding:8px 20px;
+  transition:all .2s;
+  background:rgba(255,255,255,.02);
+}
+nav.tabs a:hover{color:var(--gold-2);border-color:var(--gold)}
+nav.tabs a.active{
+  background:var(--gold);
+  color:#1a1a10;
+  border-color:var(--gold);
+  font-weight:600;
+}
+/* gallery */
+.gallery-wrap{max-width:1280px;margin:0 auto;padding:16px 18px 30px;}
+.gallery-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 14px;gap:12px;flex-wrap:wrap;}
+.gallery-head h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,3vw,28px);color:var(--gold-2)}
+.gallery-head .count{color:var(--ink-soft);font-size:14px;letter-spacing:.04em;text-transform:uppercase;}
+.grid{column-count:4;column-gap:14px;}
+@media (max-width:1000px){.grid{column-count:3}}
+@media (max-width:640px){.grid{column-count:2;column-gap:10px}}
+.tile{
+  display:block;margin:0 0 16px;break-inside:avoid;
+  border-radius:10px;overflow:hidden;
+  border:1px solid rgba(232,194,90,.32);
+  box-shadow:0 1px 0 rgba(232,194,90,.15), 0 14px 30px -14px rgba(0,0,0,.6);
+  background:#1a2a22;
+  transform:translateY(0) scale(1);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+  cursor:zoom-in;
+  position:relative;
+}
+@media (max-width:640px){.tile{margin-bottom:10px}}
+.tile img{width:100%;height:auto;display:block;filter:saturate(1.03)}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 2px 0 rgba(232,194,90,.2), 0 22px 44px -16px rgba(0,0,0,.75)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.morewrap{text-align:center;padding:6px 20px 30px}
+.more{font-family:'Fraunces',Georgia,serif;font-size:16px;color:#1a1a10;background:var(--gold);border:0;border-radius:999px;padding:12px 28px;cursor:pointer;font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.more:hover{background:var(--gold-2)}
+.note{text-align:center;color:var(--ink-soft);font-size:14px;padding:8px 20px 40px;}
+footer{text-align:center;padding:26px 20px 64px;color:var(--ink-soft);font-size:14px;}
+footer .xma{color:var(--gold);font-size:18px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(8,14,11,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:min(94vw,1100px);max-height:80vh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 80px rgba(0,0,0,.65);object-fit:contain;background:#0c0c0c;border:1px solid rgba(232,194,90,.25)}
+.lb .cap{margin-top:14px;color:var(--gold-2);font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px;text-align:center;min-height:24px}
+.lb .count{color:#9a927a;font-size:13px;letter-spacing:.06em;margin-top:4px}
+.lb button{background:none;border:0;color:var(--gold-2);cursor:pointer;font-size:34px;line-height:1;padding:10px;opacity:.75;position:absolute;top:50%;transform:translateY(-50%);transition:opacity .2s}
+.lb button:hover{opacity:1}
+.lb .prev{left:6px}.lb .next{right:6px}
+.lb .close{top:14px;right:10px;transform:none;font-size:30px}
+@media (max-width:640px){.lb button{font-size:28px;padding:14px 8px}.lb .prev{left:0}.lb .next{right:0}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<header>
+  <div class="bulbs">✦ ✦ ✦</div>
+  <div class="kicker">Merry Christmas</div>
+  <h1>Preslee</h1>
+  <p class="sub">A little Christmas gift — our baby girl growing up, one photo at a time. Made with love.</p>
+</header>
+
+<main>
+<section class="gallery-wrap">
+  <div class="gallery-head">
+    <h2>Preslee</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="moreWrap" style="height:1px"></div>
+  <p class="note">More photos and videos will be added here as we find them.</p>
+</section>
+</main>
+
+<footer>
+  <div class="xma">&#10052; &#127876; &#10052;</div>
+  <p>Preslee &#10084; Wieduwilt kids &#10084; Christmas 2026</p>
+</footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="prev" id="lbPrev" aria-label="Previous">&#10094;</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="count" id="lbCount"></div>
+  <button class="next" id="lbNext" aria-label="Next">&#10095;</button>
+</div>
+
+<script>
+var FILTER = "all";
+var PHOTOS = [];
+
+function renderGallery(){
+  var grid = document.getElementById('grid');
+  document.getElementById('count').textContent = PHOTOS.length + (PHOTOS.length===1?' photo':' photos');
+  var BATCH = 100, shown = 0;
+  var moreWrap = document.getElementById('moreWrap'), moreBtn = document.getElementById('more');
+  function addBatch(){
+    var start = shown, end = Math.min(start + BATCH, PHOTOS.length);
+    PHOTOS.slice(start, end).forEach(function(p, k){
+      var i = start + k;
+      var a = document.createElement('a');
+      a.className = 'tile'; a.href = 'photos/' + p.file;
+      a.setAttribute('aria-label', 'Open photo ' + (i+1));
+      var img = document.createElement('img');
+      img.src = 'photos/' + p.file;
+      img.alt = p.caption || ('Preslee photo ' + (i+1));
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      a.appendChild(img);
+      a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
+      grid.appendChild(a);
+    });
+    shown = end;
+    if(shown >= PHOTOS.length){ moreWrap.style.display = 'none'; }
+  }
+  function maybeLoad(){
+    if(shown >= PHOTOS.length) return;
+    var r = moreWrap.getBoundingClientRect();
+    if(r.top < window.innerHeight + 1200){ addBatch(); requestAnimationFrame(maybeLoad); }
+  }
+  window.addEventListener('scroll', maybeLoad, {passive:true});
+  window.addEventListener('resize', maybeLoad);
+  addBatch();
+  maybeLoad();
+
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbCount = document.getElementById('lbCount'), lbCap = document.getElementById('lbCap'), cur = 0;
+
+  function show(i){
+    cur = i;
+    lbImg.src = 'photos/' + PHOTOS[cur].file;
+    lbImg.alt = PHOTOS[cur].caption || '';
+    lbCap.textContent = PHOTOS[cur].caption || '';
+    lbCount.textContent = (cur+1) + ' / ' + PHOTOS.length;
+  }
+  function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function step(d){ show((cur + d + PHOTOS.length) % PHOTOS.length); }
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft') step(-1);
+    else if(e.key === 'ArrowRight') step(1);
+  });
+  var x0=null;
+  lb.addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) step(dx<0?1:-1); x0=null; }, {passive:true});
+
+  // gentle snowfall
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  var c = document.getElementById('snow'), ctx = c.getContext('2d'), flakes=[], W, H;
+  function size(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
+  size(); window.addEventListener('resize', size);
+  for(var i=0;i<70;i++) flakes.push({x:Math.random(),y:Math.random(),r:(Math.random()*1.8+.5)*devicePixelRatio,vy:Math.random()*.0005+.0002,vx:(Math.random()-.5)*.00025,tw:Math.random()*6.28});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i]; f.y+=f.vy; f.x+=f.vx+Math.sin(f.tw+=.01)*.0003;
+      if(f.y>1.02){f.y=-.02; f.x=Math.random();}
+      if(f.x>1.02)f.x=-.02; if(f.x<-.02)f.x=1.02;
+      ctx.beginPath(); ctx.arc(f.x*W,f.y*H,f.r,0,6.283);
+      ctx.fillStyle='rgba(255,255,255,'+(.25+Math.random()*.35)+')'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+fetch("photos.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(all){
+  PHOTOS = all.filter(function(p){ if(FILTER==="all") return true; return p[FILTER]===true; });
+  renderGallery();
+});
+</script>
+</body>
+</html>
