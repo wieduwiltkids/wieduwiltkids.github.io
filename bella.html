@@ -116,6 +116,9 @@ nav.tabs a.active{
 .tile img{width:100%;height:auto;display:block;filter:saturate(1.03)}
 .tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 2px 0 rgba(232,194,90,.2), 0 22px 44px -16px rgba(0,0,0,.75)}
 .tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.morewrap{text-align:center;padding:6px 20px 30px}
+.more{font-family:'Fraunces',Georgia,serif;font-size:16px;color:#1a1a10;background:var(--gold);border:0;border-radius:999px;padding:12px 28px;cursor:pointer;font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.more:hover{background:var(--gold-2)}
 .note{text-align:center;color:var(--ink-soft);font-size:14px;padding:8px 20px 40px;}
 footer{text-align:center;padding:26px 20px 64px;color:var(--ink-soft);font-size:14px;}
 footer .xma{color:var(--gold);font-size:18px}
@@ -156,6 +159,7 @@ footer .xma{color:var(--gold);font-size:18px}
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="morewrap" id="moreWrap" style="display:none"><button class="more" id="more" type="button">Show more photos</button></div>
   <p class="note">More photos and videos will be added here as we find them.</p>
 </section>
 </main>
@@ -182,19 +186,33 @@ var PHOTOS = [];
 function renderGallery(){
   var grid = document.getElementById('grid');
   document.getElementById('count').textContent = PHOTOS.length + (PHOTOS.length===1?' photo':' photos');
-  PHOTOS.forEach(function(p, i){
-    var a = document.createElement('a');
-    a.className = 'tile'; a.href = 'photos/' + p.file;
-    a.setAttribute('aria-label', 'Open photo ' + (i+1));
-    var img = document.createElement('img');
-    img.src = 'photos/' + p.file;
-    img.alt = p.caption || ('Bella and Jaxen photo ' + (i+1));
-    img.loading = i < 8 ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    a.appendChild(img);
-    a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
-    grid.appendChild(a);
-  });
+  var BATCH = 100, shown = 0;
+  var moreWrap = document.getElementById('moreWrap'), moreBtn = document.getElementById('more');
+  function addBatch(){
+    var start = shown, end = Math.min(start + BATCH, PHOTOS.length);
+    PHOTOS.slice(start, end).forEach(function(p, k){
+      var i = start + k;
+      var a = document.createElement('a');
+      a.className = 'tile'; a.href = 'photos/' + p.file;
+      a.setAttribute('aria-label', 'Open photo ' + (i+1));
+      var img = document.createElement('img');
+      img.src = 'photos/' + p.file;
+      img.alt = p.caption || ('Bella and Jaxen photo ' + (i+1));
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      a.appendChild(img);
+      a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
+      grid.appendChild(a);
+    });
+    shown = end;
+    if(shown >= PHOTOS.length){ moreWrap.style.display = 'none'; }
+    else {
+      moreWrap.style.display = '';
+      moreBtn.textContent = 'Show ' + Math.min(BATCH, PHOTOS.length - shown) + ' more (' + (PHOTOS.length - shown) + ' left)';
+    }
+  }
+  moreBtn.addEventListener('click', addBatch);
+  addBatch();
 
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
       lbCount = document.getElementById('lbCount'), lbCap = document.getElementById('lbCap'), cur = 0;

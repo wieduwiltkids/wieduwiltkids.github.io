@@ -41,6 +41,7 @@ header .back{display:inline-block;margin-top:12px;color:var(--gold);font-size:13
 </header>
 
 <div class="grid" id="grid"></div>
+<div style="text-align:center;padding:6px 0 20px"><button id="more" class="ghost-btn" style="font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid #e8c25a;background:transparent;color:#e8c25a;cursor:pointer">Show more</button></div>
 
 <div id="out">
   <div style="font-size:13px;margin-bottom:4px">Copy this list and send it to Dale:</div>
@@ -73,8 +74,11 @@ header .back{display:inline-block;margin-top:12px;color:var(--gold);font-size:13
     return Object.keys(marks).sort().join(', ');
   }
 
-  fetch('photos.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(photos){
-    photos.forEach(function(p){
+  var PHOTOS=[], shown=0, BATCH=100;
+  var more=document.getElementById('more');
+  function addBatch(){
+    var end=Math.min(shown+BATCH, PHOTOS.length);
+    PHOTOS.slice(shown,end).forEach(function(p){
       var d=document.createElement('div');
       d.className='tile'+(marks[p.file]?' marked':'');
       d.dataset.file=p.file;
@@ -88,7 +92,13 @@ header .back{display:inline-block;margin-top:12px;color:var(--gold);font-size:13
       });
       grid.appendChild(d);
     });
-    update();
+    shown=end;
+    if(shown>=PHOTOS.length) more.style.display='none';
+    else { more.style.display=''; more.textContent='Show '+Math.min(BATCH,PHOTOS.length-shown)+' more ('+(PHOTOS.length-shown)+' left)'; }
+  }
+  more.addEventListener('click', addBatch);
+  fetch('photos.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(photos){
+    PHOTOS=photos; addBatch(); update();
   }).catch(function(){ cnt.textContent='Could not load photo list.'; });
 
   copyBtn.addEventListener('click', function(){
