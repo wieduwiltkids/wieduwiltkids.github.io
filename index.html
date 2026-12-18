@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella and Jaxen as kids</title>
+<meta name="description" content="Photos of Bella and Jaxen growing up — the early years. A family album to share.">
+<meta property="og:title" content="Bella and Jaxen as kids">
+<meta property="og:description" content="Photos of Bella and Jaxen growing up — the early years.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photos/000.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6efe3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efe3;
+  --paper-2:#efe4d0;
+  --ink:#3a2f25;
+  --ink-soft:#7a6a57;
+  --accent:#c0583a;
+  --accent-2:#8f9450;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Nunito Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+/* header */
+header{
+  text-align:center;
+  padding:clamp(48px,9vw,110px) 20px clamp(28px,4vw,50px);
+  position:relative;
+}
+header .kicker{
+  font-family:'Fraunces',Georgia,serif;
+  font-style:italic;
+  color:var(--accent);
+  font-size:clamp(15px,2vw,19px);
+  letter-spacing:.04em;
+  margin-bottom:14px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:700;
+  font-size:clamp(38px,8vw,84px);
+  line-height:1.02;
+  letter-spacing:-0.01em;
+}
+h1 em{font-style:italic; font-weight:400; color:var(--accent)}
+.sub{
+  margin:18px auto 0;
+  max-width:560px;
+  color:var(--ink-soft);
+  font-size:clamp(15px,2vw,18px);
+}
+.rule{
+  width:64px;height:2px;background:var(--accent);opacity:.5;
+  margin:34px auto 0;border:0;border-radius:2px;
+}
+/* gallery */
+.gallery-wrap{max-width:1280px;margin:0 auto;padding:0 18px 30px;}
+.gallery-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 14px;gap:12px;flex-wrap:wrap;}
+.gallery-head h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(20px,3vw,28px);}
+.gallery-head .count{color:var(--ink-soft);font-size:14px;letter-spacing:.04em;text-transform:uppercase;}
+.grid{
+  column-count:4;
+  column-gap:14px;
+}
+@media (max-width:1000px){.grid{column-count:3}}
+@media (max-width:640px){.grid{column-count:2;column-gap:10px}}
+.tile{
+  display:block;margin:0 0 14px;break-inside:avoid;
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(58,47,37,.12), 0 8px 22px -12px rgba(58,47,37,.30);
+  background:#d9cdb8;
+  position:relative;
+  transform:translateY(0) scale(1);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+  cursor:zoom-in;
+}
+@media (max-width:640px){.tile{margin-bottom:10px}}
+.tile img{width:100%;height:auto;display:block}
+.tile:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(58,47,37,.14), 0 18px 40px -16px rgba(58,47,37,.4)}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{
+  text-align:center;color:var(--ink-soft);font-size:14px;
+  padding:8px 20px 60px;
+}
+footer{
+  text-align:center;padding:40px 20px 70px;
+  color:var(--ink-soft);font-size:13px;
+}
+footer .heart{color:var(--accent)}
+/* lightbox */
+.lb{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(24,18,12,.94);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;
+}
+.lb.open{display:flex}
+.lb img{
+  max-width:min(94vw,1100px);
+  max-height:80vh;
+  width:auto;height:auto;
+  border-radius:4px;
+  box-shadow:0 20px 80px rgba(0,0,0,.55);
+  object-fit:contain;
+  background:#111;
+}
+.lb .cap{
+  margin-top:14px;color:#e9dfcf;font-family:'Fraunces',Georgia,serif;
+  font-style:italic;font-size:16px;text-align:center;min-height:24px;
+}
+.lb .count{color:#9a8b76;font-size:13px;letter-spacing:.06em;margin-top:4px}
+.lb button{
+  background:none;border:0;color:#e9dfcf;cursor:pointer;
+  font-size:34px;line-height:1;padding:10px;opacity:.7;
+  position:absolute;top:50%;transform:translateY(-50%);
+  transition:opacity .2s;
+}
+.lb button:hover{opacity:1}
+.lb .prev{left:6px}
+.lb .next{right:6px}
+.lb .close{top:14px;right:10px;transform:none;font-size:30px}
+@media (max-width:640px){
+  .lb button{font-size:28px;padding:14px 8px}
+  .lb .prev{left:0}.lb .next{right:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">The early years</div>
+  <h1>Bella <em>and</em> Jaxen</h1>
+  <p class="sub">A little family album of our two kids growing up — the summers, the birthdays, the everyday moments.</p>
+  <hr class="rule">
+</header>
+
+<main>
+<section class="gallery-wrap">
+  <div class="gallery-head">
+    <h2>Photos</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="note">More photos and videos will be added here as we find them.</p>
+</section>
+</main>
+
+<footer>
+  <p>Bella and Jaxen as kids <span class="heart">&#10084;</span></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="prev" id="lbPrev" aria-label="Previous">&#10094;</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="count" id="lbCount"></div>
+  <button class="next" id="lbNext" aria-label="Next">&#10095;</button>
+</div>
+
+<script>
+var PHOTOS = [
+  {"file": "000.jpg", "caption": "pirates08 - 1"},
+  {"file": "001.jpg", "caption": "pirates08 - 2"},
+  {"file": "002.jpg", "caption": "pirates08 - 7"},
+  {"file": "003.jpg", "caption": "pirates08 - 8"},
+  {"file": "004.jpg", "caption": "pirates08 - 10"},
+  {"file": "005.jpg", "caption": "pirates08 - 11"},
+  {"file": "006.jpg", "caption": "pirates08 - 12"},
+  {"file": "007.jpg", "caption": "pirates08 - 13"},
+  {"file": "008.jpg", "caption": "pirates08 - 14"},
+  {"file": "009.jpg", "caption": "pirates08 - 15"},
+  {"file": "010.jpg", "caption": "pirates08 - 16"},
+  {"file": "011.jpg", "caption": "pirates08 - 17"},
+  {"file": "012.jpg", "caption": "pirates08 - 18"},
+  {"file": "013.jpg", "caption": "pirates08 - 19"},
+  {"file": "014.jpg", "caption": "pirates08 - 20"},
+  {"file": "015.jpg", "caption": "pirates08 - 21"},
+  {"file": "016.jpg", "caption": "pirates08 - 22"},
+  {"file": "017.jpg", "caption": "pirates08 - 23"},
+  {"file": "018.jpg", "caption": "pirates08 - 24"},
+  {"file": "019.jpg", "caption": "pirates08 - 25"},
+  {"file": "020.jpg", "caption": "pirates08 - 26"},
+  {"file": "021.jpg", "caption": "pirates08 - 27"},
+  {"file": "022.jpg", "caption": "pirates08 - 28"},
+  {"file": "023.jpg", "caption": "pirates08 - 29"},
+  {"file": "024.jpg", "caption": "belladadsummer08 - 1"},
+  {"file": "025.jpg", "caption": "belladadsummer08 - 2"},
+  {"file": "026.jpg", "caption": "belladadsummer08 - 3"},
+  {"file": "027.jpg", "caption": "bellmomsummer08 - 1"},
+  {"file": "028.jpg", "caption": "bellmomsummer08 - 2"},
+  {"file": "029.jpg", "caption": "jookiesummer08 - 1"},
+  {"file": "030.jpg", "caption": "jookiesummer08 - 2"},
+  {"file": "031.jpg", "caption": "jookiesummer08 - 3"},
+  {"file": "032.jpg", "caption": "jookiesummer08 - 4"},
+  {"file": "033.jpg", "caption": "bellaasummer08 - 1"},
+  {"file": "034.jpg", "caption": "bellaasummer08 - 2"},
+  {"file": "035.jpg", "caption": "summer08 - 1"},
+  {"file": "036.jpg", "caption": "summer08 - 2"},
+  {"file": "037.jpg", "caption": "summer08 - 3"},
+  {"file": "038.jpg", "caption": "summer08 - 4"},
+  {"file": "039.jpg", "caption": "summer08 - 5"},
+  {"file": "040.jpg", "caption": "summer08 - 6"},
+  {"file": "041.jpg", "caption": "summer08 - 7"},
+  {"file": "042.jpg", "caption": "summer08 - 8"},
+  {"file": "043.jpg", "caption": "summer08 - 9"},
+  {"file": "044.jpg", "caption": "summer08 - 10"},
+  {"file": "045.jpg", "caption": "summer08 - 11"},
+  {"file": "046.jpg", "caption": "summer08 - 12"},
+  {"file": "047.jpg", "caption": "summer08 - 13"},
+  {"file": "048.jpg", "caption": "summer08 - 14"},
+  {"file": "049.jpg", "caption": "summer08 - 15"},
+  {"file": "050.jpg", "caption": "summer08 - 16"},
+  {"file": "051.jpg", "caption": "summer08 - 17"},
+  {"file": "052.jpg", "caption": "summer08 - 18"},
+  {"file": "053.jpg", "caption": "summer08 - 19"},
+  {"file": "054.jpg", "caption": "summer08 - 20"},
+  {"file": "055.jpg", "caption": "summer08 - 21"},
+  {"file": "056.jpg", "caption": "summer08 - 22"},
+  {"file": "057.jpg", "caption": "summer08 - 23"},
+  {"file": "058.jpg", "caption": "summer08 - 24"},
+  {"file": "059.jpg", "caption": "summer08 - 25"},
+  {"file": "060.jpg", "caption": "summer08 - 26"},
+  {"file": "061.jpg", "caption": "summer08 - 27"},
+  {"file": "062.jpg", "caption": "summer08 - 28"},
+  {"file": "063.jpg", "caption": "summer08 - 29"},
+  {"file": "064.jpg", "caption": "summer08 - 30"},
+  {"file": "065.jpg", "caption": "summer08 - 31"},
+  {"file": "066.jpg", "caption": "summer08 - 32"},
+  {"file": "067.jpg", "caption": "summer08 - 33"},
+  {"file": "068.jpg", "caption": "summer08 - 34"},
+  {"file": "069.jpg", "caption": "summer08 - 36"},
+  {"file": "070.jpg", "caption": "summer08 - 37"},
+  {"file": "071.jpg", "caption": "summer08 - 38"},
+  {"file": "072.jpg", "caption": "summer08 - 39"},
+  {"file": "073.jpg", "caption": "summer08 - 40"},
+  {"file": "074.jpg", "caption": "summer08 - 41"},
+  {"file": "075.jpg", "caption": "summer08 - 42"},
+  {"file": "076.jpg", "caption": "summer08 - 43"},
+  {"file": "077.jpg", "caption": "summer08 - 44"},
+  {"file": "078.jpg", "caption": "summer08 - 45"},
+  {"file": "079.jpg", "caption": "summer08 - 1"},
+  {"file": "080.jpg", "caption": "summer08 - 2"},
+  {"file": "081.jpg", "caption": "summer08 - 4"},
+  {"file": "082.jpg", "caption": "summer08 - 5"},
+  {"file": "083.jpg", "caption": "summer08 - 6"},
+  {"file": "084.jpg", "caption": "summer08 - 7"},
+  {"file": "085.jpg", "caption": "summer08 - 8"},
+  {"file": "086.jpg", "caption": "summer08 - 9"},
+  {"file": "087.jpg", "caption": "summer08 - 10"},
+  {"file": "088.jpg", "caption": "summer08 - 12"},
+  {"file": "089.jpg", "caption": "summer08 - 13"},
+  {"file": "090.jpg", "caption": "summer08 - 14"},
+  {"file": "091.jpg", "caption": "summer08 - 15"},
+  {"file": "092.jpg", "caption": "summer08 - 16"},
+  {"file": "093.jpg", "caption": "summer08 - 17"},
+  {"file": "094.jpg", "caption": "summer08 - 18"},
+  {"file": "095.jpg", "caption": "summer08 - 19"},
+  {"file": "096.jpg", "caption": "summer08 - 20"},
+  {"file": "097.jpg", "caption": "summer08 - 21"},
+  {"file": "098.jpg", "caption": "summer08 - 22"},
+  {"file": "099.jpg", "caption": "summer08 - 23"},
+  {"file": "100.jpg", "caption": "summer08 - 24"},
+  {"file": "101.jpg", "caption": "summer08 - 25"},
+  {"file": "102.jpg", "caption": "summer08 - 26"},
+  {"file": "103.jpg", "caption": "summer08 - 27"},
+  {"file": "104.jpg", "caption": "summer08 - 28"},
+  {"file": "105.jpg", "caption": "summer08 - 29"},
+  {"file": "106.jpg", "caption": "summer08 - 30"},
+  {"file": "107.jpg", "caption": "summer08 - 31"},
+  {"file": "108.jpg", "caption": "summer08 - 32"},
+  {"file": "109.jpg", "caption": "summer08 - 33"},
+  {"file": "110.jpg", "caption": "summer08 - 34"},
+  {"file": "111.jpg", "caption": "summer08 - 35"},
+  {"file": "112.jpg", "caption": "summer08 - 38"},
+  {"file": "113.jpg", "caption": "summer08 - 39"},
+  {"file": "114.jpg", "caption": "summer08 - 40"},
+  {"file": "115.jpg", "caption": "summer08 - 41"},
+  {"file": "116.jpg", "caption": "summer08 - 42"},
+  {"file": "117.jpg", "caption": "summer08 - 43"},
+  {"file": "118.jpg", "caption": "summer08 - 44"},
+  {"file": "119.jpg", "caption": "summer08 - 45"},
+  {"file": "120.jpg", "caption": "summer08 - 46"},
+  {"file": "121.jpg", "caption": "summer08 - 47"},
+  {"file": "122.jpg", "caption": "summer08 - 48"},
+  {"file": "123.jpg", "caption": "summer08 - 50"},
+  {"file": "124.jpg", "caption": "summer08 - 53"},
+  {"file": "125.jpg", "caption": "summer08 - 54"},
+  {"file": "126.jpg", "caption": "summer08 - 55"},
+  {"file": "127.jpg", "caption": "summer08 - 56"},
+  {"file": "128.jpg", "caption": "summer08 - 57"},
+  {"file": "129.jpg", "caption": "summer08 - 58"},
+  {"file": "130.jpg", "caption": "summer08 - 59"},
+  {"file": "131.jpg", "caption": "summer08 - 60"}
+];
+
+(function(){
+  var grid = document.getElementById('grid');
+  document.getElementById('count').textContent = PHOTOS.length + ' photos';
+  PHOTOS.forEach(function(p, i){
+    var a = document.createElement('a');
+    a.className = 'tile'; a.href = 'photos/' + p.file;
+    a.setAttribute('aria-label', 'Open photo ' + (i+1));
+    var img = document.createElement('img');
+    img.src = 'photos/' + p.file;
+    img.alt = p.caption || ('Bella and Jaxen photo ' + (i+1));
+    img.loading = i < 8 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    a.appendChild(img);
+    a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
+    grid.appendChild(a);
+  });
+
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbCount = document.getElementById('lbCount'), lbCap = document.getElementById('lbCap'), cur = 0;
+
+  function open(i){
+    cur = i;
+    lbImg.src = 'photos/' + PHOTOS[cur].file;
+    lbImg.alt = PHOTOS[cur].caption || '';
+    lbCap.textContent = PHOTOS[cur].caption || '';
+    lbCount.textContent = (cur+1) + ' / ' + PHOTOS.length;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function step(d){
+    cur = (cur + d + PHOTOS.length) % PHOTOS.length;
+    lbImg.src = 'photos/' + PHOTOS[cur].file;
+    lbCap.textContent = PHOTOS[cur].caption || '';
+    lbCount.textContent = (cur+1) + ' / ' + PHOTOS.length;
+  }
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft') step(-1);
+    else if(e.key === 'ArrowRight') step(1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
