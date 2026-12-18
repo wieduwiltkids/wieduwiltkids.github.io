@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit photos — Bella and Jaxen as kids</title>
+<style>
+:root{--bg:#12241c;--ink:#f2ecdc;--ink-soft:#c8bfa4;--gold:#e8c25a;--red:#e05545;--pine:#1d3a2c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--bg) 0%,#0c1a14 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;min-height:100vh;padding-bottom:120px}
+header{text-align:center;padding:36px 18px 12px}
+header .k{font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.04em}
+h1{font-family:Georgia,serif;font-size:clamp(26px,6vw,44px);line-height:1.1;margin-top:6px}
+header p{color:var(--ink-soft);font-size:14px;max-width:640px;margin:10px auto 0}
+header .back{display:inline-block;margin-top:12px;color:var(--gold);font-size:13px;text-decoration:none;border-bottom:1px solid rgba(232,194,90,.4)}
+.grid{columns:5 150px;column-gap:8px;padding:18px;max-width:1500px;margin:0 auto}
+@media(max-width:640px){.grid{columns:3;column-gap:5px;padding:10px}}
+.tile{display:block;position:relative;break-inside:avoid;margin:0 0 8px;border-radius:8px;overflow:hidden;cursor:pointer;border:3px solid transparent;background:#0f1e17}
+.tile img{display:block;width:100%;height:auto}
+.tile.marked{border-color:var(--red)}
+.tile.marked img{opacity:.35}
+.tile.marked::after{content:"DELETE";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);color:#fff;background:var(--red);padding:4px 10px;border-radius:6px;font-weight:700;font-size:13px;letter-spacing:.06em}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(8,16,12,.96);border-top:1px solid rgba(232,194,90,.25);padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;z-index:50}
+.bar span{color:var(--ink);font-size:14px}
+.bar button{font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1a10;font-weight:700;cursor:pointer}
+.bar button.ghost{background:transparent;color:var(--gold);font-weight:400}
+.bar button:disabled{opacity:.4;cursor:default}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:60}
+#out{display:none;position:fixed;left:14px;right:14px;bottom:74px;background:#fff;color:#111;border-radius:10px;padding:10px;z-index:55}
+#out textarea{width:100%;height:70px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">Edit mode</div>
+  <h1>Delete photos</h1>
+  <p>Tap any photo to mark it for deletion. When you're done tap <b>Copy list</b> and send that message to Dale — the photos get removed from the site.</p>
+  <a class="back" href="index.html">&larr; Back to the gallery</a>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div id="out">
+  <div style="font-size:13px;margin-bottom:4px">Copy this list and send it to Dale:</div>
+  <textarea id="outText" readonly></textarea>
+</div>
+
+<div class="bar">
+  <span id="cnt">0 marked for deletion</span>
+  <button id="copy" disabled>Copy list</button>
+  <button id="clear" class="ghost">Clear marks</button>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  var KEY='bjk-delete-marks-v1';
+  var marks={};
+  try{ marks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ marks={}; }
+  var grid=document.getElementById('grid'), cnt=document.getElementById('cnt'),
+      copyBtn=document.getElementById('copy'), out=document.getElementById('out'), outText=document.getElementById('outText');
+
+  function saveMarks(){ try{ localStorage.setItem(KEY, JSON.stringify(marks)); }catch(e){} }
+  function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.style.display='none'; },2200); }
+  function update(){
+    var n=Object.keys(marks).length;
+    cnt.textContent=n+(n===1?' photo':' photos')+' marked for deletion';
+    copyBtn.disabled=n===0;
+  }
+  function listText(){
+    return Object.keys(marks).sort().join(', ');
+  }
+
+  fetch('photos.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(photos){
+    photos.forEach(function(p){
+      var d=document.createElement('div');
+      d.className='tile'+(marks[p.file]?' marked':'');
+      d.dataset.file=p.file;
+      var img=document.createElement('img');
+      img.src='photos/'+p.file; img.loading='lazy'; img.decoding='async'; img.alt=p.caption||'';
+      d.appendChild(img);
+      d.addEventListener('click', function(){
+        if(marks[p.file]) delete marks[p.file]; else marks[p.file]=1;
+        d.classList.toggle('marked');
+        saveMarks(); update();
+      });
+      grid.appendChild(d);
+    });
+    update();
+  }).catch(function(){ cnt.textContent='Could not load photo list.'; });
+
+  copyBtn.addEventListener('click', function(){
+    var t=listText();
+    outText.value=t; out.style.display='block'; outText.focus(); outText.select();
+    try{ document.execCommand('copy'); toast('Copied — send it to Dale'); }catch(e){}
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('Copied — send it to Dale'); }).catch(function(){});
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    if(!Object.keys(marks).length) return;
+    if(!confirm('Clear all marks? (nothing is deleted from the site)')) return;
+    marks={}; saveMarks();
+    Array.prototype.forEach.call(document.querySelectorAll('.tile'), function(el){ el.classList.remove('marked'); });
+    update();
+  });
+})();
+</script>
+</body>
+</html>
